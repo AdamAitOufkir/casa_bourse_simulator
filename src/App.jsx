@@ -557,7 +557,7 @@ function App() {
 
       <footer>
         <span>CasaSim</span>
-        <span>Barème de transaction actif : 0,90 % à l'achat et à la vente</span>
+        <span>Barème de transaction actif : 1 % à l'achat et à la vente</span>
       </footer>
     </div>
   )

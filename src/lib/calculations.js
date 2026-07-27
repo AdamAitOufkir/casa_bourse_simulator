@@ -1,5 +1,5 @@
 export const DEFAULT_FEES = Object.freeze({
-  brokerageRate: 0.006,
+  brokerageRate: 0.007,
   settlementRate: 0.002,
   stockExchangeTaxRate: 0.001,
   capitalGainTaxRate: 0.15,

@@ -31,16 +31,16 @@ test('calcule le scénario de démonstration avec le barème par défaut', () =>
 
   closeTo(result.salePrice, 267.6)
   assert.equal(result.grossPurchase, 1115)
-  closeTo(result.purchaseFees, 10.035)
-  closeTo(result.totalPurchaseCost, 1125.035)
+  closeTo(result.purchaseFees, 11.15)
+  closeTo(result.totalPurchaseCost, 1126.15)
   closeTo(result.grossSale, 1338)
-  closeTo(result.saleFees, 12.042)
-  closeTo(result.netSaleAmount, 1325.958)
-  closeTo(result.capitalGainBeforeTax, 200.923)
-  closeTo(result.capitalGainTax, 30.13845)
-  closeTo(result.finalNetProfit, 170.78455)
-  closeTo(result.breakEvenSalePrice, 227.05045408678102)
-  closeTo(result.requiredIncreasePercent, 1.8163471241170481)
+  closeTo(result.saleFees, 13.38)
+  closeTo(result.netSaleAmount, 1324.62)
+  closeTo(result.capitalGainBeforeTax, 198.47)
+  closeTo(result.capitalGainTax, 29.7705)
+  closeTo(result.finalNetProfit, 168.6995)
+  closeTo(result.breakEvenSalePrice, 227.50505050505052)
+  closeTo(result.requiredIncreasePercent, 2.020202020202033)
 })
 
 test('ne prélève aucun impôt sur une moins-value', () => {
@@ -56,7 +56,7 @@ test('ajoute les dividendes nets au bénéfice final', () => {
   })
   closeTo(result.grossDividends, 66.9)
   closeTo(result.netDividends, 56.865)
-  closeTo(result.finalNetProfit, 227.64955)
+  closeTo(result.finalNetProfit, 225.5645)
 })
 
 test('calcule les dividendes saisis directement lorsqu’ils sont activés', () => {
@@ -84,5 +84,5 @@ test('applique le minimum trimestriel des droits de garde', () => {
   }, DEFAULT_FEES)
   assert.equal(result.custodyQuarters, 4)
   assert.equal(result.custodyFees, 55.08)
-  closeTo(result.finalNetProfit, 115.70455)
+  closeTo(result.finalNetProfit, 113.6195)
 })
