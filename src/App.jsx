@@ -12,7 +12,7 @@ import {
   TrendDown,
   TrendUp,
 } from '@phosphor-icons/react'
-import { calculateSimulation, DEFAULT_FEES, getHoldingMonths } from './lib/calculations.js'
+import { calculateSimulation, DEFAULT_FEES, getHoldingMonths, getVariationPercent } from './lib/calculations.js'
 
 const DEMO_VALUES = Object.freeze({
   purchasePrice: 223,
@@ -133,6 +133,14 @@ function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('casasim-theme') || 'auto')
 
   const setValue = (key, value) => setValues((current) => ({ ...current, [key]: value }))
+  const updateSalePrice = (event) => {
+    const salePrice = asNumber(event)
+    setValues((current) => ({
+      ...current,
+      salePrice,
+      variationPercent: getVariationPercent(current.purchasePrice, salePrice),
+    }))
+  }
   const holdingMonths = getHoldingMonths(values.holdingDuration, values.holdingUnit)
 
   const result = useMemo(() => calculateSimulation({
@@ -282,7 +290,7 @@ function App() {
                 id="sale-price"
                 label="Prix de vente unitaire"
                 value={values.salePrice}
-                onChange={(event) => setValue('salePrice', asNumber(event))}
+                onChange={updateSalePrice}
                 suffix="MAD"
                 min="0"
                 step="0.01"

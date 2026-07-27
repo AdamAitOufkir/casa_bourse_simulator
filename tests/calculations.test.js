@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { calculateSimulation, DEFAULT_FEES } from '../src/lib/calculations.js'
+import { calculateSimulation, DEFAULT_FEES, getVariationPercent } from '../src/lib/calculations.js'
 
 const closeTo = (actual, expected) => assert.ok(
   Math.abs(actual - expected) < 1e-9,
@@ -47,6 +47,12 @@ test('ne prélève aucun impôt sur une moins-value', () => {
   const result = calculateSimulation({ ...demo, variationPercent: -10 })
   assert.ok(result.capitalGainBeforeTax < 0)
   assert.equal(result.capitalGainTax, 0)
+})
+
+test('derives the percentage variation from the unit sale price', () => {
+  closeTo(getVariationPercent(223, 267.6), 20)
+  closeTo(getVariationPercent(200, 150), -25)
+  assert.equal(getVariationPercent(0, 150), 0)
 })
 
 test('ajoute les dividendes nets au bénéfice final', () => {

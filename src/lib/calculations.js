@@ -23,6 +23,12 @@ export function getSalePrice(purchasePrice, saleMode, salePrice, variationPercen
   return positiveOrZero(salePrice)
 }
 
+export function getVariationPercent(purchasePrice, salePrice) {
+  const purchase = positiveOrZero(purchasePrice)
+  if (purchase === 0) return 0
+  return ((positiveOrZero(salePrice) / purchase) - 1) * 100
+}
+
 export function getHoldingMonths(value, unit) {
   const duration = positiveOrZero(value)
   return unit === 'years' ? duration * 12 : duration
