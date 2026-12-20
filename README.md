@@ -1,36 +1,36 @@
 # CasaSim
 
-CasaSim simule un achat et une revente d’actions cotées à la Bourse de Casablanca. Il détaille le coût d’achat, le produit de la vente et le résultat net en dirhams, avec un barème de frais modifiable.
+CasaSim simulates buying and selling stocks listed on the Casablanca Stock Exchange. It breaks down the purchase cost, sale proceeds, and net result in Moroccan dirhams using an adjustable fee schedule.
 
-## Essayer une simulation
+## Try a simulation
 
-1. Saisissez le prix d’achat et le nombre d’actions, ou indiquez un budget pour calculer la quantité maximale, frais compris.
-2. Renseignez le prix de vente ou la variation attendue. Le simulateur calcule l’autre valeur.
-3. Si nécessaire, ajoutez des dividendes et une durée de détention. Ouvrez **Barème** pour modifier les frais et les paramètres fiscaux du scénario.
-4. Comparez le détail de l’achat, de la vente et du résultat net.
+1. Enter the purchase price and number of shares, or enter a budget to calculate the maximum number of shares including fees.
+2. Enter a sale price or an expected percentage change. The simulator calculates the other value.
+3. Add dividends and a holding period if needed. Open **Barème** (Fee schedule) to adjust the fees and tax assumptions for the scenario.
+4. Compare the purchase, sale, and net result breakdowns.
 
-Le formulaire et le barème sont enregistrés localement dans le navigateur. Le simulateur ne transmet aucun ordre. Le barème préchargé vient de l’exemple Attijariwafa bank / Wafa Bourse fourni avec le projet. Il sert à la simulation et peut différer des conditions en vigueur.
+The browser stores the form and fee settings locally. The simulator never places an actual order. The preset comes from the Attijariwafa bank / Wafa Bourse example supplied with the project and may differ from current terms.
 
-## Lancer le projet
+## Run locally
 
-Avec Node.js et npm, depuis la racine du dépôt :
+With Node.js and npm installed, run these commands from the repository root:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Ouvrez l’adresse affichée par Vite.
+Open the URL printed by Vite.
 
-## Code et tests
+## Code and tests
 
-- [src/App.jsx](src/App.jsx) contient l’interface, les réglages et le détail du résultat.
-- [src/lib/calculations.js](src/lib/calculations.js) regroupe le barème par défaut et les calculs.
-- [tests/calculations.test.js](tests/calculations.test.js) couvre notamment le budget maximal, la TVA sur les commissions, les dividendes et les droits de garde.
+- [src/App.jsx](src/App.jsx) contains the interface, settings, and results breakdown.
+- [src/lib/calculations.js](src/lib/calculations.js) contains the default fee schedule and calculation logic.
+- [tests/calculations.test.js](tests/calculations.test.js) covers the maximum quantity for a budget, VAT on commissions, dividends, and custody fees.
 
 ```bash
 npm test
 npm run build
 ```
 
-Vite génère le site statique dans `dist/`.
+Vite writes the static build to `dist/`.
